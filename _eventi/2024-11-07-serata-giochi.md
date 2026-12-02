@@ -9,6 +9,8 @@ luogo: Aula P2.0 Occupata
 categoria: altro
 categoria_nome: Giochi
 descrizione: Unisciti a noi per una serata di puro divertimento, giochi e compagnia! Dai giochi da tavolo ai videogiochi, c'è qualcosa per tutti. Non perderti quest'occasione per staccare la spina, fare nuove amicizie e mettere alla prova le tue abilità!
+locandina: /assets/img/eventi/2024-11-07-serata-giochi.jpg
+locandina_miniatura: /assets/img/eventi/miniature/2024-11-07-serata-giochi.jpg
 ---
 
 # 🎲 Serata Giochi in Aula P2.0! 🎮

@@ -11,6 +11,8 @@ descrizione: Due incontri per avvicinarsi al mondo della micologia insieme a Ren
 title: Laboratorio delle Competenze - Alla scoperta dei funghi
 description: Due incontri per avvicinarsi al mondo della micologia insieme a Renato De Luca.
 location: Aula P2.0 Occupata
+locandina: /assets/img/eventi/2026-05-13-alla-scoperta-dei-funghi.jpg
+locandina_miniatura: /assets/img/eventi/miniature/2026-05-13-alla-scoperta-dei-funghi.jpg
 ---
 
 

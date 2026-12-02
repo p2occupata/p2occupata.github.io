@@ -8,6 +8,8 @@ descrizione: 'Dall’idea alla realtà: il percorso per creare un’impresa part
 title: Laboratorio delle Competenze - Come nasce un'impresa
 description: 'Dall’idea alla realtà: il percorso per creare un’impresa partendo da zero.'
 location: Aula P2.0 Occupata
+locandina: /assets/img/eventi/2026-03-25-come-nasce-un-impresa.jpg
+locandina_miniatura: /assets/img/eventi/miniature/2026-03-25-come-nasce-un-impresa.jpg
 ---
 
 

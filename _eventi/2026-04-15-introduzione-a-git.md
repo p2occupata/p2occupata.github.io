@@ -11,6 +11,8 @@ descrizione: Impara a usare Git per gestire il codice e lavorare in team.
 title: Laboratorio delle Competenze - Introduzione a Git
 description: Impara a usare Git per gestire il codice e lavorare in team.
 location: Aula P2.0 Occupata
+locandina: /assets/img/eventi/2026-04-15-introduzione-a-git.jpg
+locandina_miniatura: /assets/img/eventi/miniature/2026-04-15-introduzione-a-git.jpg
 ---
 
 

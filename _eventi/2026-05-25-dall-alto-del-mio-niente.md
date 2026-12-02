@@ -6,6 +6,8 @@ luogo: Aula P2.0 Occupata
 categoria: altro
 categoria_nome: Libro
 descrizione: Presentazione del libro illustrato con esposizione e incontro con gli artisti
+locandina: /assets/img/eventi/2026-05-25-dall-alto-del-mio-niente.jpg
+locandina_miniatura: /assets/img/eventi/miniature/2026-05-25-dall-alto-del-mio-niente.jpg
 ---
 
 # 📖 Dall’alto del mio niente 🎨

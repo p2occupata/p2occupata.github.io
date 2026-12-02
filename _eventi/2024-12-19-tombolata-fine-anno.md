@@ -6,6 +6,8 @@ luogo: Aula P2.0 Occupata
 categoria: altro
 categoria_nome: Giochi
 descrizione: Dopo il successo delle prime serate, l'aula P2.0 occupata ripropone la serata a tema giochi. Unisciti alla tombolata di fine anno!!!
+locandina: /assets/img/eventi/2024-12-05-serata-giochi-di-nuovo.jpg
+locandina_miniatura: /assets/img/eventi/miniature/2024-12-05-serata-giochi-di-nuovo.jpg
 ---
 
 # 🎲 Serata Giochi in Aula P2.0! Di nuovo! 🎮

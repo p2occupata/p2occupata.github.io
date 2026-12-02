@@ -9,6 +9,8 @@ luogo: Aula P2.0 Occupata
 categoria: workshop
 categoria_nome: Corso
 descrizione: Ogni Giovedì a partire dal 7 novembre ore 18:30. Vi aspettiamo
+locandina: /assets/img/eventi/2024-11-07-corso-fondamenti.jpg
+locandina_miniatura: /assets/img/eventi/miniature/2024-11-07-corso-fondamenti.jpg
 ---
 
 Il **Corso gratuito e tutoraggio sui Fondamenti di Informatica** è pensato per adattarsi alle esigenze individuali dei partecipanti. 
