@@ -1158,3 +1158,709 @@ button.calendario-casella:hover .calendario-segni i,
         max-width: none;
     }
 }
+
+/* ------------------------------------------------------------------ */
+/* Aule libere: barra dei filtri in alto, aule divise per edificio     */
+/* ------------------------------------------------------------------ */
+
+.aule-barra {
+    padding-block: var(--spazio-6);
+    border-bottom: var(--tratto);
+    background: var(--foglio);
+}
+
+.aule-attacco {
+    margin-bottom: var(--spazio-2);
+    color: var(--inchiostro-tenue);
+}
+
+/* Filtri su due colonne (quando e posti | dove e come), i tipi di spazio sotto a tutta larghezza */
+.aule-filtri {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spazio-4) var(--spazio-7);
+    font-size: var(--testo-s);
+}
+
+.aule-filtri-colonna {
+    display: grid;
+    align-content: start;
+    gap: var(--spazio-3);
+}
+
+.aule-filtri-coppia {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--spazio-3);
+}
+
+.aule-filtri-tipi {
+    grid-column: 1 / -1;
+}
+
+.aule-riga-filtri {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--spazio-3);
+}
+
+.aule-adesso {
+    min-height: 0;
+    height: 36px;
+    padding-block: 0;
+}
+
+@media (max-width: 760px) {
+    .aule-filtri {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.aule-campo {
+    display: grid;
+    gap: var(--spazio-1);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.aule-campo > span,
+.aule-campo > legend {
+    padding: 0;
+    color: var(--inchiostro-tenue);
+    font-size: var(--testo-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.aule-campo > legend {
+    margin-bottom: var(--spazio-1);
+}
+
+.aule-campo input,
+.aule-campo select {
+    height: 36px;
+    padding: var(--spazio-1) var(--spazio-2);
+    border: var(--tratto);
+    border-radius: var(--raggio-s);
+    background: var(--foglio);
+    color: var(--inchiostro);
+    font: inherit;
+}
+
+.aule-filtri-colonna > .aule-campo select,
+.aule-filtri-coppia input,
+.aule-filtri-coppia select {
+    width: 100%;
+}
+
+/* Posti: le fasce attaccate, come un interruttore, e sotto l'intervallo libero */
+.aule-segmenti {
+    display: flex;
+    border: var(--tratto);
+    border-radius: var(--raggio-s);
+    overflow: hidden;
+}
+
+.aule-segmenti label {
+    position: relative;
+    display: flex;
+    flex: 1;
+}
+
+.aule-segmenti input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.aule-segmenti span {
+    display: grid;
+    width: 100%;
+    min-height: 34px;
+    place-items: center;
+    padding-inline: var(--spazio-2);
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background var(--durata-breve) var(--curva), color var(--durata-breve) var(--curva);
+}
+
+.aule-segmenti label + label span {
+    border-left: var(--tratto);
+}
+
+.aule-segmenti input:checked + span {
+    background: var(--inchiostro);
+    color: var(--su-scuro);
+}
+
+.aule-intervallo {
+    display: flex;
+    align-items: center;
+    gap: var(--spazio-2);
+    margin-top: var(--spazio-2);
+    font-size: var(--testo-s);
+}
+
+.aule-campo .aule-intervallo input {
+    width: 5.5rem;
+    height: 34px;
+}
+
+.aule-segmenti input:focus-visible + span {
+    outline: 3px solid var(--sedia);
+    outline-offset: -3px;
+}
+
+/* "Informazioni": un riquadro apribile con come funziona e panoramica */
+.aule-info {
+    margin-bottom: var(--spazio-4);
+}
+
+.aule-info-corpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spazio-3);
+    margin-top: var(--spazio-3);
+}
+
+.aule-info-corpo > .aule-metodo {
+    margin-bottom: 0;
+}
+
+/* Pannello dei filtri: chiuso mostra quanti filtri sono attivi, accanto il tasto per toglierli */
+.aule-pannello {
+    position: relative;
+}
+
+.aule-pannello-filtri > summary,
+.aule-info > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spazio-3);
+    min-height: 44px;
+    font-family: var(--font-titoli);
+    font-size: var(--titolo-xs);
+    font-weight: var(--peso-titoli);
+    list-style: none;
+    cursor: pointer;
+}
+
+.aule-pannello-filtri > summary::-webkit-details-marker,
+.aule-info > summary::-webkit-details-marker {
+    display: none;
+}
+
+.aule-pannello-filtri > summary::before,
+.aule-info > summary::before {
+    content: '+' / '';
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border-radius: var(--raggio-s);
+    background: var(--inchiostro);
+    color: var(--su-scuro);
+    font-family: var(--font-testo);
+    font-size: 1.3rem;
+    line-height: 1;
+    transition: rotate var(--durata-media) var(--curva);
+}
+
+.aule-pannello-filtri[open] > summary::before,
+.aule-info[open] > summary::before {
+    rotate: 45deg;
+}
+
+.aule-attivi {
+    padding: 2px var(--spazio-3);
+    border-radius: var(--raggio-s);
+    background: var(--rosso);
+    color: var(--su-scuro);
+    font-family: var(--font-testo);
+    font-size: var(--testo-s);
+    font-weight: 700;
+}
+
+.aule-rimuovi {
+    position: absolute;
+    top: 2px;
+    right: 0;
+}
+
+.aule-pannello-filtri > .aule-filtri {
+    margin-top: var(--spazio-4);
+}
+
+.aule-scelte {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spazio-2) var(--spazio-5);
+}
+
+.aule-scelta {
+    display: flex;
+    align-items: center;
+    gap: var(--spazio-2);
+    cursor: pointer;
+}
+
+.aule-scelta input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--acqua-scura);
+}
+
+/* Risultati */
+.aule-risultati {
+    padding-block: var(--spazio-7) var(--spazio-sezione);
+}
+
+.aule-risultati > .contenitore {
+    display: grid;
+    gap: var(--spazio-6);
+}
+
+
+.aule-sintesi {
+    display: grid;
+    gap: var(--spazio-2);
+}
+
+.aule-quando {
+    color: var(--inchiostro-tenue);
+}
+
+.aule-quando::first-letter {
+    text-transform: uppercase;
+}
+
+.aule-stato {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spazio-3) var(--spazio-5);
+    padding: var(--spazio-3) var(--spazio-4);
+    border-radius: var(--raggio-s);
+    background: var(--banco);
+    font-size: var(--testo-s);
+}
+
+.aule-stato--errore {
+    background: var(--rosso);
+    color: var(--su-scuro);
+}
+
+.aule-stato--errore .bottone {
+    border-color: var(--su-scuro);
+    color: var(--su-scuro);
+}
+
+/* Tabella delle aule libere: righe sottili, il cubo si scrive alla prima aula del gruppo */
+.aule-tabella,
+.aule-panoramica-griglia {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.aule-tabella th,
+.aule-tabella td,
+.aule-panoramica-griglia th,
+.aule-panoramica-griglia td {
+    padding: var(--spazio-2) var(--spazio-3);
+    text-align: left;
+    vertical-align: middle;
+}
+
+/* Intestazione ferma sotto la navigazione; il bordo è un'ombra perché i bordi delle celle non seguono lo scorrimento */
+.aule-tabella thead {
+    position: sticky;
+    top: var(--aule-sopra, 0px);
+    z-index: 2;
+}
+
+.aule-tabella thead th,
+.aule-panoramica-griglia thead th {
+    padding-bottom: var(--spazio-2);
+    box-shadow: inset 0 -2px 0 var(--inchiostro);
+    background: var(--foglio);
+    color: var(--inchiostro-tenue);
+    font-size: var(--testo-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.aule-riga td,
+.aule-riga th {
+    border-bottom: var(--tratto-tenue);
+}
+
+.aule-riga--gruppo td,
+.aule-riga--gruppo th {
+    border-top: 1px solid var(--inchiostro-tenue);
+}
+
+.aule-riga:hover {
+    background: var(--muro);
+}
+
+.aule-cubo {
+    width: 1%;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.aule-nome {
+    min-width: 12rem;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.aule-nome strong {
+    overflow-wrap: anywhere;
+}
+
+.aule-nome small {
+    display: block;
+    color: var(--inchiostro-tenue);
+    font-size: var(--testo-xs);
+}
+
+.aule-nome .aule-meta {
+    display: none;
+}
+
+.aule-posti {
+    width: 1%;
+    white-space: nowrap;
+}
+
+/* Le sigle stanno su una riga; i nomi lunghi (es. Centro Linguistico di Ateneo) vanno a capo come il nome dell'aula */
+.aule-dip {
+    min-width: 6rem;
+    max-width: 12rem;
+    line-height: 1.3;
+}
+
+.aule-tipo {
+    color: var(--inchiostro-tenue);
+    font-size: var(--testo-s);
+    white-space: nowrap;
+}
+
+.aule-posti {
+    text-align: right !important;
+}
+
+.aule-giornata {
+    width: 32%;
+    min-width: 180px;
+}
+
+.aule-dip abbr {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+    cursor: help;
+}
+
+.aule-tenue {
+    color: var(--inchiostro-tenue);
+}
+
+.aule-nascosto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.aule-ore {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--testo-xs);
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.aule-ore i {
+    display: flex;
+    width: 0;
+    justify-content: center;
+    font-style: normal;
+}
+
+/* Le ore ai bordi non escono dalla linea */
+.aule-ore i:first-child {
+    justify-content: flex-start;
+}
+
+.aule-ore i:last-child {
+    justify-content: flex-end;
+}
+
+.aule-linea {
+    position: relative;
+    display: block;
+    height: 14px;
+    border-radius: var(--raggio-s);
+    background: var(--banco);
+    overflow: hidden;
+}
+
+.aule-blocco {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-inline: 1px solid var(--foglio);
+    background: var(--inchiostro-tenue);
+}
+
+.aule-finestra {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 2px var(--rosso);
+    pointer-events: none;
+}
+
+.aule-vuoto {
+    padding: var(--spazio-5);
+    border: var(--tratto);
+    border-radius: var(--raggio-foglio);
+    background: var(--foglio);
+    font-family: var(--font-titoli);
+    font-size: var(--titolo-xs);
+    line-height: 1.15;
+}
+
+.aule-mai {
+    margin-top: 0;
+}
+
+/* Panoramica della giornata: stesso aspetto di "Come funziona", ma larga quanto la tabella */
+.aule-metodo-testo.aule-panoramica-corpo {
+    max-width: none;
+    overflow-x: auto;
+}
+
+.aule-panoramica-griglia thead th {
+    background: transparent;
+}
+
+.aule-panoramica-griglia th,
+.aule-panoramica-griglia td {
+    white-space: nowrap;
+}
+
+.aule-panoramica-griglia thead th span {
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+}
+
+.aule-panoramica-griglia tbody tr {
+    border-bottom: var(--tratto-tenue);
+}
+
+.aule-panoramica-griglia tbody td {
+    position: relative;
+}
+
+.aule-panoramica-scelta {
+    background: var(--muro-ombra);
+    font-weight: 700;
+}
+
+.aule-panoramica-ora {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--rosso);
+    text-underline-offset: 0.22em;
+    cursor: pointer;
+}
+
+/* "Come funziona" in alto, chiuso: stesso aspetto di "Altri filtri" */
+.aule-metodo {
+    margin-bottom: var(--spazio-5);
+}
+
+.aule-metodo > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spazio-2);
+    min-height: 44px;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--rosso);
+    text-underline-offset: 0.22em;
+}
+
+.aule-metodo > summary::-webkit-details-marker {
+    display: none;
+}
+
+.aule-metodo > summary::after {
+    content: '+' / '';
+}
+
+.aule-metodo[open] > summary::after {
+    content: '–' / '';
+}
+
+.aule-mai-elenco {
+    margin-top: var(--spazio-3);
+}
+
+.aule-metodo-testo {
+    display: grid;
+    gap: var(--spazio-3);
+    max-width: 760px;
+    margin-top: var(--spazio-2);
+    padding: var(--spazio-5);
+    border-radius: var(--raggio-m);
+    background: var(--muro);
+}
+
+.aule-metodo-testo h2:not(:first-child) {
+    margin-top: var(--spazio-3);
+}
+
+.aule-metodo-testo ul {
+    display: grid;
+    gap: var(--spazio-2);
+    padding-left: 1.2em;
+}
+
+.aule-metodo-testo li::marker {
+    color: var(--rosso);
+}
+
+@media (max-width: 620px) {
+    .aule-riga-filtri > .aule-campo--giorno {
+        flex: 1 1 100%;
+    }
+
+    .aule-riga-filtri > .aule-campo--giorno input {
+        width: 100%;
+    }
+
+    .aule-segmenti span {
+        padding-inline: var(--spazio-1);
+    }
+
+    .aule-filtri-coppia {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Su smartphone ogni aula è un blocco: nome, sotto cubo · tipo · dipartimento · posti, poi la giornata (stesse informazioni del PC) */
+    .aule-tabella,
+    .aule-tabella tbody {
+        display: block;
+    }
+
+    .aule-tabella thead,
+    .aule-tabella thead tr {
+        display: block;
+    }
+
+    .aule-tabella thead {
+        background: var(--foglio);
+    }
+
+    .aule-tabella thead th {
+        display: none;
+    }
+
+    .aule-tabella thead .aule-giornata {
+        display: block;
+        width: auto;
+        padding-inline: 0;
+    }
+
+    .aule-riga {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "nome" "giornata";
+        gap: var(--spazio-1);
+        padding-block: var(--spazio-3);
+        border-bottom: var(--tratto-tenue);
+    }
+
+    .aule-riga td,
+    .aule-riga th {
+        padding: 0;
+        border: 0;
+    }
+
+    .aule-riga--gruppo td,
+    .aule-riga--gruppo th {
+        border: 0;
+    }
+
+    .aule-riga .aule-cubo,
+    .aule-riga .aule-tipo,
+    .aule-riga .aule-dip,
+    .aule-riga .aule-posti {
+        display: none;
+    }
+
+    .aule-riga .aule-nome {
+        grid-area: nome;
+        min-width: 0;
+    }
+
+    .aule-nome .aule-meta {
+        display: block;
+    }
+
+    /* Panoramica: tutte le colonne del PC, con le percentuali sotto i numeri per farle stare */
+    .aule-panoramica-griglia {
+        font-size: var(--testo-s);
+    }
+
+    .aule-panoramica-griglia thead th {
+        white-space: normal;
+    }
+
+    .aule-panoramica-griglia thead th span,
+    .aule-panoramica-griglia td .aule-tenue {
+        display: block;
+    }
+
+    .aule-info .aule-metodo-testo {
+        padding: var(--spazio-4);
+    }
+
+    .aule-panoramica-griglia th,
+    .aule-panoramica-griglia td {
+        padding-inline: var(--spazio-1);
+    }
+
+    .aule-riga .aule-giornata {
+        grid-area: giornata;
+        width: auto;
+        min-width: 0;
+        margin-top: var(--spazio-1);
+    }
+
+}

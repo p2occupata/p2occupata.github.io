@@ -1,0 +1,148 @@
+---
+layout: default
+title: "Aule libere | Aula P2.0 Occupata"
+meta_description: "Le aule dell'Unical senza lezioni né prenotazioni in un certo orario, dai dati pubblici del sistema orari dell'ateneo, con filtri per posti, dipartimento ed edificio."
+permalink: /aule-libere/
+noindex: true
+---
+
+<header class="striscione">
+    <h1 class="striscione-testo">Aule libere</h1>
+</header>
+
+<main class="aule" data-aule>
+    <section class="aule-barra" aria-label="Informazioni">
+        <div class="contenitore">
+            <p class="aule-attacco">Le aule dell'Unical senza lezioni né prenotazioni nell'orario che scegli. I dati arrivano dal vivo dal sistema orari dell'ateneo.</p>
+
+            <details class="aule-info" open>
+                <summary>Informazioni</summary>
+                <div class="aule-info-corpo">
+                    <details class="aule-metodo" open>
+                        <summary>Come funziona</summary>
+                        <div class="aule-metodo-testo">
+                            <p>I dati vengono da <a class="link link--esterno" href="https://unical.prod.up.cineca.it/" target="_blank" rel="noopener noreferrer">University Planner</a>, il sistema pubblico con cui l'Unical programma lezioni ed esami, e sono letti dal vivo ogni volta che apri la pagina. Un'aula è libera se nell'orario scelto non ha prenotazioni.</p>
+                            <ul>
+                                <li><strong>Dipartimento:</strong> il sistema non dice a chi appartiene un'aula, quindi indichiamo il dipartimento dei corsi che la usano di più nella settimana.</li>
+                                <li><strong>Tipo di spazio:</strong> ricavato dal nome dell'aula e da come viene usata (per esempio, se ci si fanno soprattutto laboratori).</li>
+                                <li><strong>Attenzione:</strong> libera non vuol dire per forza aperta. Un'aula può essere chiusa o usata per attività non registrate, e la pagina non conosce gli orari degli edifici.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="aule-metodo aule-panoramica" data-panoramica open hidden>
+                        <summary>Panoramica della giornata</summary>
+                        <div class="aule-metodo-testo aule-panoramica-corpo">
+                            <p data-panoramica-nota></p>
+                            <div class="aule-panoramica-tabella" data-panoramica-tabella></div>
+                        </div>
+                    </details>
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <section class="aule-risultati" aria-label="Aule libere">
+        <div class="contenitore">
+            <div class="aule-pannello">
+                <details class="aule-pannello-filtri" data-pannello>
+                    <summary>Filtri <span class="aule-attivi" data-attivi hidden></span></summary>
+                    <form class="aule-filtri" data-filtri>
+                        <div class="aule-filtri-colonna">
+                            <div class="aule-riga-filtri">
+                                <label class="aule-campo aule-campo--giorno" for="aule-giorno">
+                                    <span>Giorno</span>
+                                    <input id="aule-giorno" name="giorno" type="date" data-giorno>
+                                </label>
+                                <label class="aule-campo" for="aule-da">
+                                    <span>Dalle</span>
+                                    <select id="aule-da" name="da" data-da></select>
+                                </label>
+                                <label class="aule-campo" for="aule-a">
+                                    <span>Alle</span>
+                                    <select id="aule-a" name="a" data-a></select>
+                                </label>
+                                <button class="bottone bottone--piccolo aule-adesso" type="button" data-adesso>Adesso</button>
+                            </div>
+
+                            <fieldset class="aule-campo aule-posti-scelta">
+                                <legend>Posti</legend>
+                                <div class="aule-segmenti" data-posti>
+                                    <label><input type="radio" name="posti" value="-" checked><span>Tutte</span></label>
+                                    <label><input type="radio" name="posti" value="-50"><span>≤ 50</span></label>
+                                    <label><input type="radio" name="posti" value="51-100"><span>51–100</span></label>
+                                    <label><input type="radio" name="posti" value="101-200"><span>101–200</span></label>
+                                    <label><input type="radio" name="posti" value="201-"><span>&gt; 200</span></label>
+                                </div>
+                                <div class="aule-intervallo">
+                                    <label for="aule-posti-min">da</label>
+                                    <input id="aule-posti-min" name="posti-min" type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-posti-min>
+                                    <label for="aule-posti-max">a</label>
+                                    <input id="aule-posti-max" name="posti-max" type="number" min="0" step="1" inputmode="numeric" placeholder="max" data-posti-max>
+                                    <span>posti</span>
+                                </div>
+                            </fieldset>
+                        </div>
+
+                        <div class="aule-filtri-colonna">
+                            <label class="aule-campo" for="aule-dipartimento">
+                                <span>Dipartimento</span>
+                                <select id="aule-dipartimento" name="dipartimento" data-dipartimento>
+                                    <option value="">Tutti</option>
+                                </select>
+                            </label>
+                            <label class="aule-campo" for="aule-edificio">
+                                <span>Edificio</span>
+                                <select id="aule-edificio" name="edificio" data-edificio>
+                                    <option value="">Tutti</option>
+                                </select>
+                            </label>
+                            <div class="aule-filtri-coppia">
+                                <label class="aule-campo" for="aule-cerca">
+                                    <span>Cerca aula o edificio</span>
+                                    <input id="aule-cerca" name="cerca" type="search" placeholder="es. 41B, Consolidata, MT" autocomplete="off" data-cerca>
+                                </label>
+                                <label class="aule-campo" for="aule-ordine">
+                                    <span>Ordina</span>
+                                    <select id="aule-ordine" name="ordine" data-ordine>
+                                        <option value="edificio">Per edificio</option>
+                                        <option value="posti">Dalla più grande</option>
+                                        <option value="durata">Dalla più a lungo libera</option>
+                                    </select>
+                                </label>
+                            </div>
+                        </div>
+
+                        <fieldset class="aule-campo aule-filtri-tipi">
+                            <legend>Tipo di spazio</legend>
+                            <div class="aule-scelte" data-tipi></div>
+                        </fieldset>
+                    </form>
+                </details>
+                <button class="bottone bottone--piccolo aule-rimuovi" type="button" data-rimuovi hidden>Rimuovi filtri</button>
+            </div>
+
+            <div class="aule-sintesi" aria-live="polite">
+                <p class="titolo-m" data-sintesi>Carico le prenotazioni…</p>
+                <p class="aule-quando" data-quando></p>
+            </div>
+
+            <div class="aule-stato" data-stato role="status">
+                <p data-stato-testo>Scarico i dati dal sistema orari dell'Unical.</p>
+                <button class="bottone bottone--piccolo" type="button" data-riprova hidden>Riprova</button>
+            </div>
+
+            <div class="aule-elenco" data-elenco></div>
+            <p class="aule-vuoto" data-vuoto hidden>Nessuna aula libera con questi filtri. Prova ad allargare l'orario o a togliere qualche filtro.</p>
+
+            <details class="cassetto aule-mai" data-mai hidden>
+                <summary>Spazi mai prenotati questa settimana (<span data-mai-numero>0</span>)</summary>
+                <p class="nota">Sono nel sistema orari ma nessuno li ha prenotati in questa settimana, quindi non sappiamo a che dipartimento fanno riferimento. Alcuni potrebbero essere chiusi o non aperti agli studenti.</p>
+                <div class="aule-mai-elenco" data-mai-elenco></div>
+            </details>
+
+        </div>
+    </section>
+</main>
+
+<script src="{{ '/assets/aule-libere.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

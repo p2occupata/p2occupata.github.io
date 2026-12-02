@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="{{ page.meta_description | default: page.descrizione | default: site.description | escape }}">
+    {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
     <title>{% if page.titolo %}{{ page.titolo | escape }} | {{ site.title | escape }}{% else %}{{ page.title | default: site.title | escape }}{% endif %}</title>
     <link rel="icon" href="{{ '/assets/img/favicon.ico' | relative_url }}" sizes="any">
     <link rel="icon" type="image/png" sizes="48x48" href="{{ '/assets/img/favicon-48.png' | relative_url }}">
